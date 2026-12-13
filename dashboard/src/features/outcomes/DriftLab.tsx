@@ -10,7 +10,7 @@ export default function DriftLab(){const[shift,setShift]=useState(12);const[conc
  const ref=useMemo(()=>samples(1000,0,0,72),[]);const cur=useMemo(()=>samples(1000,shift,concept,73),[shift,concept]);
  const refRate=ref.reduce((s,x)=>s+x.y,0)/ref.length,curRate=cur.reduce((s,x)=>s+x.y,0)/cur.length;
  const index=psi(ref,cur),distance=ks(ref,cur),meanRef=ref.reduce((s,x)=>s+x.x,0)/ref.length,meanCur=cur.reduce((s,x)=>s+x.x,0)/cur.length;
- const bins=Array.from({length:10},(_,i)=>({label:`${i*10}–${(i+1)*10}`,a:ref.filter(v=>v.x>=i*10&&v.x<(i+1)*10).length/10,b:cur.filter(v=>v.x>=i*10&&v.x<(i+1)*10).length/10}));
+ const rawBins=Array.from({length:10},(_,i)=>({label:`${i*10}–${(i+1)*10}`,a:ref.filter(v=>v.x>=i*10&&v.x<(i+1)*10).length,b:cur.filter(v=>v.x>=i*10&&v.x<(i+1)*10).length}));const maxBin=Math.max(1,...rawBins.flatMap(b=>[b.a,b.b]));const bins=rawBins.map(b=>({...b,a:b.a/maxBin*100,b:b.b/maxBin*100}));
  return <div className="stack">
   <section className="outcome-intro"><div><div className="eyebrow"><span/> DOMAIN GENERALIZATION · SYNTHETIC MONITORING</div><h2>When the data<br/><span>distribution changes.</span></h2><p>Compare a reference domain with a simulated incoming domain. Separate covariate shift from changes in the outcome relationship.</p></div><div className="outcome-symbol"><ArrowLeftRight size={42}/><small>DRIFT / LAB</small></div></section>
   <div className="notice"><AlertTriangle size={18}/><div><b>Illustrative monitoring sandbox</b><p>Both domains are generated, not connected to hospital data or production telemetry. Drift thresholds are heuristics, not universal acceptance criteria. This page does not monitor deployed models.</p></div></div>
