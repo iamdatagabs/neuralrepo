@@ -1,0 +1,33 @@
+import { useMemo, useState } from "react";
+import { AlertTriangle, ArrowLeftRight, Database, Info, ShieldCheck } from "lucide-react";
+type Obs={x:number;y:number};
+const rng=(seed:number)=>{let x=seed>>>0;return()=>{x=(1664525*x+1013904223)>>>0;return x/4294967296;};};
+function samples(n:number,shift:number,concept:number,seed:number):Obs[]{const r=rng(seed);return Array.from({length:n},()=>{const x=Math.max(0,Math.min(100,50+14*(r()+r()+r()+r()-2)+shift));const p=1/(1+Math.exp(-(-2.1+.045*x+concept)));return{x,y:r()<p?1:0};});}
+function psi(a:Obs[],b:Obs[]){let total=0;for(let i=0;i<10;i++){const lo=i*10,hi=(i+1)*10;const pa=Math.max(.0001,a.filter(v=>v.x>=lo&&(i===9?v.x<=hi:v.x<hi)).length/a.length),pb=Math.max(.0001,b.filter(v=>v.x>=lo&&(i===9?v.x<=hi:v.x<hi)).length/b.length);total+=(pb-pa)*Math.log(pb/pa);}return total;}
+function ks(a:Obs[],b:Obs[]){const vals=[...a.map(v=>v.x),...b.map(v=>v.x)].sort((x,y)=>x-y);let d=0;for(const x of vals){const fa=a.filter(v=>v.x<=x).length/a.length,fb=b.filter(v=>v.x<=x).length/b.length;d=Math.max(d,Math.abs(fa-fb));}return d;}
+const pct=(v:number)=>`${(v*100).toFixed(1)}%`;
+export default function DriftLab(){const[shift,setShift]=useState(12);const[concept,setConcept]=useState(.0);const[showLabels,setShowLabels]=useState(true);
+ const ref=useMemo(()=>samples(1000,0,0,72),[]);const cur=useMemo(()=>samples(1000,shift,concept,73),[shift,concept]);
+ const refRate=ref.reduce((s,x)=>s+x.y,0)/ref.length,curRate=cur.reduce((s,x)=>s+x.y,0)/cur.length;
+ const index=psi(ref,cur),distance=ks(ref,cur),meanRef=ref.reduce((s,x)=>s+x.x,0)/ref.length,meanCur=cur.reduce((s,x)=>s+x.x,0)/cur.length;
+ const bins=Array.from({length:10},(_,i)=>({label:`${i*10}–${(i+1)*10}`,a:ref.filter(v=>v.x>=i*10&&v.x<(i+1)*10).length/10,b:cur.filter(v=>v.x>=i*10&&v.x<(i+1)*10).length/10}));
+ return <div className="stack">
+  <section className="outcome-intro"><div><div className="eyebrow"><span/> DOMAIN GENERALIZATION · SYNTHETIC MONITORING</div><h2>When the data<br/><span>distribution changes.</span></h2><p>Compare a reference domain with a simulated incoming domain. Separate covariate shift from changes in the outcome relationship.</p></div><div className="outcome-symbol"><ArrowLeftRight size={42}/><small>DRIFT / LAB</small></div></section>
+  <div className="notice"><AlertTriangle size={18}/><div><b>Illustrative monitoring sandbox</b><p>Both domains are generated, not connected to hospital data or production telemetry. Drift thresholds are heuristics, not universal acceptance criteria. This page does not monitor deployed models.</p></div></div>
+  <section className="panel"><div className="panel-head"><div><small>SHIFT SCENARIOS</small><h3>Modify the incoming domain</h3></div><Database size={18}/></div><div className="outcome-controls">
+   <label><span>Covariate shift · mean displacement</span><strong>{shift>0?"+":""}{shift} units</strong><input type="range" min="-20" max="25" step="1" value={shift} onChange={e=>setShift(Number(e.target.value))}/><small>Changes the feature distribution P(X)</small></label>
+   <label><span>Concept shift · log-odds offset</span><strong>{concept>0?"+":""}{concept.toFixed(2)}</strong><input type="range" min="-1.5" max="1.5" step=".05" value={concept} onChange={e=>setConcept(Number(e.target.value))}/><small>Changes P(Y | X); requires outcome labels to assess</small></label>
+  </div><label className="drift-toggle"><input type="checkbox" checked={showLabels} onChange={e=>setShowLabels(e.target.checked)}/> Show labelled outcome comparison</label></section>
+  <div className="stats outcome-stats">
+   <div className="stat"><div className="stat-icon"><Database/></div><small>Population Stability Index</small><strong>{index.toFixed(3)}</strong><em>Feature distribution heuristic</em></div>
+   <div className="stat"><div className="stat-icon"><ArrowLeftRight/></div><small>KS distance</small><strong>{distance.toFixed(3)}</strong><em>Empirical CDF maximum gap</em></div>
+   <div className="stat"><div className="stat-icon"><Info/></div><small>Reference feature mean</small><strong>{meanRef.toFixed(1)}</strong><em>Reference domain</em></div>
+   <div className="stat"><div className="stat-icon"><Info/></div><small>Incoming feature mean</small><strong>{meanCur.toFixed(1)}</strong><em>Current synthetic domain</em></div>
+  </div>
+  <div className="grid-two">
+   <section className="panel"><div className="panel-head"><div><small>COVARIATE DISTRIBUTION</small><h3>Reference vs incoming domain</h3></div></div><div className="drift-bars">{bins.map(b=><div className="drift-bar-row" key={b.label}><span>{b.label}</span><div><i style={{height:`${Math.max(2,b.a)}%`}}/><i style={{height:`${Math.max(2,b.b)}%`}}/></div></div>)}</div><div className="legend"><span><i/>Reference</span><span><i className="violet"/>Incoming</span></div></section>
+   <section className="panel"><div className="panel-head"><div><small>LABEL-DEPENDENT MONITORING</small><h3>Outcome rate</h3></div></div>{showLabels?<div className="dca-summary"><div><small>REFERENCE</small><strong>{pct(refRate)}</strong></div><div><small>INCOMING</small><strong>{pct(curRate)}</strong></div><div><small>ABS. DIFFERENCE</small><strong>{pct(Math.abs(curRate-refRate))}</strong></div></div>:<p className="muted-note">Outcome comparison hidden. Without labels, concept drift cannot be confirmed from covariates alone.</p>}<p className="muted-note">A change in observed outcome frequency can reflect case-mix, measurement, policy or label changes—not necessarily model failure.</p></section>
+  </div>
+  <section className="panel"><div className="panel-head"><div><small>MONITORING PLAYBOOK</small><h3>What to investigate after an alert</h3></div><ShieldCheck size={18}/></div><div className="policy-grid"><div><b className="good">UNLABELLED DATA</b><p>Check schema, missingness, ranges, units, acquisition devices, site mix, PSI/KS and feature-level distribution changes. Investigate data pipeline changes first.</p></div><div><b className="blocked">WHEN LABELS ARRIVE</b><p>Reassess calibration, discrimination, error rates, subgroup performance and outcome definitions. Consider temporal validation and recalibration only after clinical/statistical review.</p></div></div><p className="muted-note">PSI and KS are descriptive signals; thresholds depend on sample size, binning, feature type and operational context. Define alert policy prospectively.</p></section>
+ </div>;
+}
