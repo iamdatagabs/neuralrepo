@@ -54,7 +54,7 @@ def record_from_csv(path: Path) -> list[dict[str,Any]]:
     return records
 def public_model(model: dict[str,Any]) -> dict[str,Any]:
     metrics={key:value for key,value in (model.get("metrics") or {}).items() if key in METRIC_KEYS|{"interpretation"}}
-    return {"model_name":model.get("model_name","unnamed_model"),"version":model.get("version","unversioned"),"status":model.get("status","unspecified"),"description":model.get("description",""),"task":model.get("task") or {},"dataset":model.get("dataset") or {},"architecture":model.get("architecture") or {},"metrics":metrics,"clinical_safety":model.get("clinical_safety") or {},"links":model.get("links") or {}}
+    return {"model_name":model.get("model_name","unnamed_model"),"version":model.get("version","unversioned"),"status":model.get("status","unspecified"),"description":model.get("description",""),"task":model.get("task") or {},"dataset":model.get("dataset") or {},"architecture":model.get("architecture") or {},"metrics":metrics,"clinical_safety":model.get("clinical_safety") or {},"evaluation":model.get("evaluation") or {},"links":model.get("links") or {}}
 def main() -> None:
     records=[]
     for folder in (ROOT/"studies",ROOT/"experiments",ROOT/"results",ROOT/"registry"/"runs"):
