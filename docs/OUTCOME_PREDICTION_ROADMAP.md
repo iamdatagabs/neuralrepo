@@ -104,3 +104,22 @@ If duration in the current state matters, consider a semi-Markov model. If trans
 Estimate transition probabilities from observed longitudinal transitions, with patient-level clustering and uncertainty intervals. Use the Aalen–Johansen estimator for non-parametric state-occupation probabilities in suitable settings; consider model-based transition intensities when covariates are needed. Validate predicted state-occupation probabilities at prespecified horizons and assess calibration by state. Report transition counts, time at risk, censoring, competing events, and uncertainty.
 
 **Dashboard Markov sandbox:** the interactive page is a pedagogical discrete-time, time-homogeneous Markov chain with illustrative transition probabilities. Its state-occupancy curves are matrix-propagation results, not estimates learned from patient data or treatment effects.
+
+
+## 9. Time-to-event analysis: Kaplan–Meier, log-rank, and Cox
+
+Use time-to-event methods when follow-up duration and incomplete observation are part of the research question. Define the time origin, event, censoring rules, competing events, and administrative end of follow-up before analysis.
+
+### Kaplan–Meier estimation
+Estimate the survival function non-parametrically and show confidence intervals and numbers at risk at clinically meaningful time points. Display censoring marks and avoid interpreting the final tail when few participants remain under observation. Report median survival only when the estimated curve crosses 0.50; otherwise report that the median was not reached.
+
+### Group comparison
+The log-rank test provides an unadjusted comparison of survival functions. It is not an effect-size estimate and can be less informative when hazards are non-proportional or curves cross. Present absolute survival estimates at prespecified horizons alongside the test result.
+
+### Cox proportional-hazards model
+Report hazard ratios with confidence intervals, define the reference category, prespecify adjustment covariates, and assess the proportional-hazards assumption (e.g., Schoenfeld residuals and time interactions). Consider functional form, influential observations, sparse events, and missing covariates. A hazard ratio is not a risk ratio and should not be described as an absolute probability difference.
+
+### Competing risks
+When a competing event prevents the event of interest (for example, death before readmission), ordinary Kaplan–Meier treating that event as censoring can overestimate cumulative incidence. Consider Aalen–Johansen cumulative-incidence estimates and cause-specific or Fine–Gray models according to the estimand.
+
+**Current dashboard sandbox:** the Survival Analysis page uses generated records to demonstrate right-censoring, Kaplan–Meier curves, a two-group log-rank statistic, and a univariate Cox model. Its group contrast and hazard ratio are hypothetical and must not be interpreted as clinical evidence or a treatment effect.
