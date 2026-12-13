@@ -55,7 +55,20 @@ function App() {
         {page==="survival"&&<SurvivalLab/>}
         {page==="tracks"&&<Tracks experiments={data.experiments}/>}
         {page==="repro"&&<Repro data={data}/>}
-        <footer><span>NEURALREPO <i>·</i> RESEARCH DASHBOARD</span><span>Built for reproducibility <i>✳</i></span></footer>
+        <footer className="site-footer">
+          <div className="footer-project"><span>NEURALREPO <i>·</i> RESEARCH DASHBOARD</span><small>Built for reproducibility <i>✳</i></small></div>
+          <div className="footer-author">
+            <div className="footer-author-heading"><b>PROJECT AUTHOR</b><span>RESEARCH SOFTWARE</span></div>
+            <strong>Gabriel Passos de Jesus</strong>
+            <small>aka Gabriel Morgenstern Passos</small>
+            <p>Department of Medicine · State University of Maringá (UEM)</p>
+            <p>MSc in Computer Science (Applied Computing) · State University of Ponta Grossa (UEPG)</p>
+            <div className="footer-links">
+              <a href="https://orcid.org/0000-0001-5813-7462" target="_blank" rel="noreferrer">ORCID ↗</a>
+              <a href="https://github.com/iamdatagabs" target="_blank" rel="noreferrer">GitHub · iamdatagabs ↗</a>
+            </div>
+          </div>
+        </footer>
       </div>
     </main>
   </div>;
