@@ -83,6 +83,10 @@ kaggle datasets download -d navoneel/brain-mri-images-for-brain-tumor-detection 
 
 ---
 
+## 🧪 Protocolo de validação e reprodutibilidade
+
+O estado atual do pipeline, a estratégia de divisão dos dados e as limitações conhecidas estão documentados em [VALIDATION_PROTOCOL.md](VALIDATION_PROTOCOL.md). O documento distingue configurações reproduzíveis de informações ainda não verificadas, especialmente a ausência de identificadores de paciente para uma divisão agrupada.
+
 ## 📊 Resultados
 
 Os artefatos de análise e avaliação estão na pasta `results/`. A descrição dos arquivos e as limitações de interpretação estão em [results/README.md](results/README.md).
