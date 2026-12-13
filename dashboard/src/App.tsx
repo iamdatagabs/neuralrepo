@@ -20,9 +20,10 @@ const NAV = [
   { id: "validation", label: "Calibration & utility", icon: BarChart3 },
   { id: "drift", label: "Domain drift", icon: Waves },
   { id: "tracks", label: "Research tracks", icon: FlaskConical },
+  { id: "registry", label: "Model registry", icon: Database },
   { id: "repro", label: "Reproducibility", icon: ShieldCheck },
 ];
-const EMPTY: DashboardData = { generated_at: "", repository: "iamdatagabs/neuralrepo", total_experiments: 0, experiments: [], metrics_available: [], warnings: ["No exported experiment data found."] };
+const EMPTY: DashboardData = { generated_at: "", repository: "iamdatagabs/neuralrepo", total_experiments: 0, experiments: [], metrics_available: [], warnings: ["No exported experiment data found."], runs: [], models: [] };
 const METRICS = [{key:"accuracy",label:"Accuracy"},{key:"precision",label:"Precision"},{key:"recall",label:"Recall"},{key:"f1_score",label:"F1-score"},{key:"roc_auc",label:"ROC-AUC"}];
 const fmt = (v:number) => v.toLocaleString("en-US",{style:"percent",maximumFractionDigits:2});
 function App() {
@@ -60,6 +61,7 @@ function App() {
         {page==="validation"&&<ValidationLab/>}
         {page==="drift"&&<DriftLab/>}
         {page==="tracks"&&<Tracks experiments={data.experiments}/>}
+        {page==="registry"&&<ModelRegistry data={data}/>}
         {page==="repro"&&<Repro data={data}/>}
         <footer className="site-footer">
           <div className="footer-project"><span>NEURALREPO <i>·</i> RESEARCH DASHBOARD</span><small>Built for reproducibility <i>✳</i></small></div>
@@ -128,6 +130,27 @@ function Tracks({experiments}:{experiments:Experiment[]}) {
   const items=[{title:"Brain tumor MRI classification",desc:"Binary image classification using convolutional neural networks and transfer learning.",status:"Metrics available",icon:<BrainCircuit/>,href:"https://github.com/iamdatagabs/neuralrepo/tree/main/experiments/braintumor"},{title:"Chest X-ray domain adaptation",desc:"Source/target domain shift, adaptation strategies and robustness evaluation.",status:"Documentation / code",icon:<Waves/>,href:"https://github.com/iamdatagabs/neuralrepo/tree/main/experiments/domain-adaptation/chest-xray"},{title:"TinyML & model efficiency",desc:"Research direction documented in the repository; no structured benchmark exported yet.",status:"Research direction",icon:<Zap/>,href:"https://github.com/iamdatagabs/neuralrepo"}];
   return <div className="stack"><div className="track-cards">{items.map((it,i)=><a className="track-card" key={it.title} href={it.href} target="_blank" rel="noreferrer"><span className="track-card-icon">{it.icon}</span><small>TRACK 0{i+1}</small><h3>{it.title}</h3><p>{it.desc}</p><div>{it.status}<ArrowUpRight size={14}/></div></a>)}</div><section className="panel"><div className="panel-head"><div><small>INDEXED QUANTITATIVE RECORDS</small><h3>{experiments.length} model records</h3></div><CheckCircle2 size={18}/></div><p className="muted-note">The dashboard separates documented research tracks from experiments that have machine-readable quantitative results. No placeholder metric is generated.</p></section></div>;
 }
+
+function ModelRegistry({data}:{data:DashboardData}) {
+  return <div className="stack">
+    <section className="panel"><div className="panel-head"><div><small>MODEL GOVERNANCE</small><h3>{data.models.length} registered model entries</h3></div><ShieldCheck size={18}/></div>
+      <p className="muted-note">Registry entries describe model versions, intended use, provenance and safety status. A registry record is not a release approval.</p>
+    </section>
+    {data.models.map(model=><section className="panel registry-card" key={model.model_name}>
+      <div className="panel-head"><div><small>{model.version} · {model.status.replaceAll("_"," ").toUpperCase()}</small><h3>{model.model_name}</h3></div><span className="tag">{model.clinical_safety?.approved_for_clinical_use===true?"CLINICAL APPROVAL":"RESEARCH ONLY"}</span></div>
+      <p className="muted-note">{model.description}</p>
+      <div className="registry-meta"><div><small>TASK</small><b>{model.task?.type??"Not specified"}</b></div><div><small>DATASET</small><b>{model.dataset?.name??"Not specified"}</b></div><div><small>ARCHITECTURE</small><b>{model.architecture?.family??"Not specified"}</b></div></div>
+      <div className="table-wrap"><table><thead><tr><th>ACCURACY</th><th>PRECISION</th><th>RECALL</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody><tr>{["accuracy","precision","recall","f1_score","roc_auc"].map(k=><td key={k}>{typeof model.metrics?.[k]==="number"?fmt(model.metrics[k]):"—"}</td>)}</tr></tbody></table></div>
+      <div className="notice registry-warning"><CircleAlert size={17}/><div><b>Clinical status: not validated</b><p>External validation: {model.clinical_safety?.external_validation===true?"documented":"not documented"}. Approved for clinical use: {model.clinical_safety?.approved_for_clinical_use===true?"yes":"no"}. {model.metrics?.interpretation??"Metrics are descriptive experiment records only."}</p></div></div>
+      <div className="registry-links"><a href={model.links?.model_card??"https://github.com/iamdatagabs/neuralrepo/tree/main/governance/models"} target="_blank" rel="noreferrer">Model card ↗</a><a href={model.links?.validation_protocol??"https://github.com/iamdatagabs/neuralrepo/tree/main/experiments/braintumor"} target="_blank" rel="noreferrer">Validation protocol ↗</a></div>
+    </section>)}
+    {data.runs.length>0&&<section className="panel"><div className="panel-head"><div><small>PUBLIC RUN INDEX</small><h3>{data.runs.length} published run records</h3></div><FileText size={18}/></div>
+      <div className="table-wrap"><table><thead><tr><th>RUN</th><th>EXPERIMENT</th><th>STATUS</th><th>PROVENANCE</th></tr></thead><tbody>{data.runs.map(run=><tr key={run.run_id}><td><b>{run.run_id}</b></td><td>{run.experiment}</td><td>{run.status}</td><td>{run.provenance}</td></tr>)}</tbody></table></div>
+    </section>}
+    <div className="notice"><ShieldCheck size={17}/><div><b>Governance rule</b><p>Only explicitly reviewed aggregate records are published. Raw images, sample-level predictions, file hashes, model checkpoints and local run bundles are not exposed by this registry view.</p></div></div>
+  </div>;
+}
+
 function Repro({data}:{data:DashboardData}) {
   return <div className="stack"><section className="hero compact"><div className="hero-copy"><div className="hero-label"><i/> SCIENTIFIC INTEGRITY</div><h2>Traceability<br/>before <span>claims.</span></h2><p>Only aggregate metrics and safe experiment metadata are published to this dashboard.</p></div></section><div className="stats"><Stat icon={<FileText/>} label="Metric fields" value={String(data.metrics_available.length)} foot="Normalized from source CSV"/><Stat icon={<Database/>} label="Indexed records" value={String(data.total_experiments)} foot="Benchmark model rows"/><Stat icon={<CircleAlert/>} label="Context notes" value={String(data.warnings.length)} foot="Limitations and governance notes"/><Stat icon={<RefreshCw/>} label="Generated" value={data.generated_at?new Date(data.generated_at).toLocaleDateString():"—"} foot="UTC export timestamp"/></div><section className="panel"><div className="panel-head"><div><small>DATA EXPORT POLICY</small><h3>Published / excluded artifacts</h3></div><ShieldCheck size={18}/></div><div className="policy-grid"><div><b className="good">PUBLISHED</b><p>Aggregate model metrics, model labels, experiment paths and export timestamp.</p></div><div><b className="blocked">NOT PUBLISHED</b><p>Patient-level data, predictions, images, DICOM files, checkpoints, raw telemetry or identifiable metadata.</p></div></div></section><section className="panel"><div className="panel-head"><div><small>REPOSITORY GOVERNANCE</small><h3>Validation status</h3></div></div>{data.warnings.map((w,i)=><div className="audit-row" key={i}><CircleAlert size={16}/>{w}</div>)}</section></div>;
 }
