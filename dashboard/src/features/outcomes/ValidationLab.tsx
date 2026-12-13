@@ -13,7 +13,7 @@ function cohort(n:number):RecordRow[]{
   return {p,y:r()<p?1:0,group};
  });
 }
-function auc(rows:RecordRow[]){const pos=rows.filter(x=>x.y===1),neg=rows.filter(x=>x.y===0);if(!pos.length||!neg.length)return .5;let wins=0;for(const a of pos)for(const b of neg)wins+=a.p>b.p?1:a.p===b.p?.5:0;return wins/(pos.length*neg.length);}
+function auc(rows:RecordRow[]){const positives=rows.filter(x=>x.y===1).length,negatives=rows.length-positives;if(!positives||!negatives)return .5;const sorted=[...rows].sort((a,b)=>a.p-b.p);let rankSum=0;for(let i=0;i<sorted.length;){let j=i+1;while(j<sorted.length&&sorted[j].p===sorted[i].p)j++;const averageRank=((i+1)+j)/2;for(let k=i;k<j;k++)if(sorted[k].y===1)rankSum+=averageRank;i=j;}return (rankSum-positives*(positives+1)/2)/(positives*negatives);}
 function calibration(rows:RecordRow[],bins=10){return Array.from({length:bins},(_,i)=>{const lo=i/bins,hi=(i+1)/bins;const g=rows.filter(x=>x.p>=lo&&(i===bins-1?x.p<=hi:x.p<hi));return {mid:(lo+hi)/2,pred:g.length?g.reduce((s,x)=>s+x.p,0)/g.length:0,obs:g.length?g.reduce((s,x)=>s+x.y,0)/g.length:0,n:g.length};}).filter(x=>x.n>0);}
 function dca(rows:RecordRow[],threshold:number){const n=rows.length,tp=rows.filter(x=>x.p>=threshold&&x.y).length,fp=rows.filter(x=>x.p>=threshold&&!x.y).length;const w=threshold/(1-threshold);return tp/n-fp/n*w;}
 function boot(rows:RecordRow[],seed:number){const r=rng(seed),vals:number[]=[];for(let b=0;b<180;b++){const sample=Array.from({length:rows.length},()=>rows[Math.floor(r()*rows.length)]);if(sample.some(x=>x.y)&&sample.some(x=>!x.y))vals.push(auc(sample));}vals.sort((a,b)=>a-b);return vals.length?[vals[Math.floor(.025*(vals.length-1))],vals[Math.floor(.975*(vals.length-1))]] as [number,number]:[0,1] as [number,number];}
