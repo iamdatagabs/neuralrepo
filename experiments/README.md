@@ -1,52 +1,33 @@
 # 🧪 Experiments
 
-> Espaço dedicado à exploração, validação e evolução de ideias ao longo do doutorado.
+> Espaço dedicado à exploração, validação e evolução de ideias ao longo da linha de pesquisa.
 
 ---
 
-## 📌 Visão Geral
+## 📌 Visão geral
 
-A pasta `experiments/` reúne experimentos independentes, cada um representando uma hipótese, abordagem ou variação metodológica dentro da linha de pesquisa.
+A pasta reúne experimentos independentes, cada um representando uma hipótese, abordagem ou variação metodológica.
 
-Cada experimento é estruturado para ser:
+Cada experimento deve ser:
+- Reprodutível e versionado;
+- Modular e interpretável;
+- Acompanhado de procedência e limitações;
+- Avaliado com protocolo explícito.
 
-- Reprodutível
-- Modular
-- Interpretável
-- Evolutivo (capaz de gerar novos experimentos)
+## 🔬 Pipeline de rastreabilidade
 
----
+O experimento Brain Tumor MRI já possui registro automático de execução. Consulte
+[Experiment tracking and provenance](braintumor/EXPERIMENT_TRACKING.md).
 
-## 🧠 Filosofia
+O padrão mínimo de cada experimento deve registrar:
+- Procedência e versão dos dados;
+- Unidade de análise (imagem, exame, paciente ou outra);
+- Estratégia de divisão e prevenção de vazamento;
+- Pré-processamento, augmentations e sementes;
+- Configuração e ambiente computacional;
+- Hashes de dados, configuração e artefatos;
+- Métricas, incerteza, limitações e uso pretendido.
 
-Os experimentos não são apenas testes técnicos.
-
-Eles representam:
-
-- Perguntas de pesquisa
-- Tentativas de resposta
-- Evidências (quantitativas e qualitativas)
-- Limitações e próximos passos
-
----
-
-## 📁 Estrutura
-
-Cada experimento segue um padrão mínimo:
-
-```bash
-experiment-name/
-├── README.md
-├── experiment.py
-├── configs/
-├── models/
-├── training/
-├── evaluation/
-├── visualization/
-├── results/
-└── notebooks/
-```
-
-## Reproducibility contract
-
-Each experiment should include a validation protocol describing data provenance, cohort/unit of analysis, split strategy, leakage controls, preprocessing, random seeds, environment, model artifacts, metrics with uncertainty, limitations, and intended/prohibited use. Mark unavailable information as unknown; never infer patient-level independence from an image-level split. Keep private or identifiable data out of the public repository.
+Informações indisponíveis devem ser marcadas como desconhecidas. Uma divisão por imagem
+não comprova independência por paciente. Dados privados ou identificáveis não devem ser
+publicados no repositório.
