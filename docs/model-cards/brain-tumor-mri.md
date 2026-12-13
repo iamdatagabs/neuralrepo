@@ -65,4 +65,4 @@ Changes to architecture, weights, preprocessing, dataset version, split, thresho
 
 Project author: Gabriel Passos de Jesus (aka Gabriel Morgenstern Passos), ORCID [0000-0001-5813-7462](https://orcid.org/0000-0001-5813-7462).
 
-The project originated during the author's period at PUCPR; the PUCPR logo is retained as historical context for that origin. It must not be read as a statement of current affiliation or institutional endorsement. Current academic affiliation supplied by the author: Department of Medicine, State University of Maringá (UEM).
+The project originated during the author's period at PUCPR. This is historical context only and does not imply current affiliation, sponsorship or institutional endorsement. Current academic affiliation supplied by the author: Department of Medicine, State University of Maringá (UEM).
