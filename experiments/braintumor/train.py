@@ -1,4 +1,3 @@
-id="n3t8d4"
 import os
 import yaml
 import numpy as np
@@ -11,12 +10,14 @@ import tensorflow as tf
 from src.data_utils import build_dataset
 from src.models import build_baseline, build_efficientnet
 from src.evaluation import evaluate_model
+from src.experiment_tracking import record_experiment
 
 
 # -----------------------------
 # Load config
 # -----------------------------
-with open("configs/config.yaml", "r") as f:
+CONFIG_PATH = Path("configs/config.yaml")
+with CONFIG_PATH.open("r", encoding="utf-8") as f:
     config = yaml.safe_load(f)
 
 SEED = config["seed"]
@@ -28,9 +29,9 @@ tf.random.set_seed(SEED)
 # Load dataset paths
 # -----------------------------
 DATA_DIR = Path(config["paths"]["data_dir"])
-
-yes_dir = DATA_DIR / "brain_tumor_dataset" / "yes"
-no_dir = DATA_DIR / "brain_tumor_dataset" / "no"
+DATASET_ROOT = DATA_DIR / "brain_tumor_dataset"
+yes_dir = DATASET_ROOT / "yes"
+no_dir = DATASET_ROOT / "no"
 
 paths = []
 labels = []
@@ -44,9 +45,11 @@ for p in no_dir.glob("*.jpg"):
     labels.append(0)
 
 df = pd.DataFrame({"path": paths, "label": labels})
+if df.empty:
+    raise ValueError(f"No .jpg images found under {DATASET_ROOT}")
 
 # -----------------------------
-# Split
+# Split (image-level; patient grouping is not available in this dataset pipeline)
 # -----------------------------
 X_train, X_test, y_train, y_test = train_test_split(
     df["path"], df["label"],
@@ -74,28 +77,25 @@ test_ds = build_dataset(X_test, y_test)
 # -----------------------------
 if config["model"]["name"] == "baseline":
     model = build_baseline()
-
 elif config["model"]["name"] == "efficientnet":
     model, base = build_efficientnet()
-
 else:
     raise ValueError("Modelo inválido")
 
 # -----------------------------
 # Train
 # -----------------------------
-history = model.fit(
+model.fit(
     train_ds,
     validation_data=val_ds,
     epochs=config["training"]["epochs"]
 )
 
 # -----------------------------
-# Fine-tuning (opcional)
+# Fine-tuning (optional)
 # -----------------------------
 if config["model"]["name"] == "efficientnet" and config["model"]["fine_tune"]:
     base.trainable = True
-
     for layer in base.layers[:-config["model"]["unfreeze_layers"]]:
         layer.trainable = False
 
@@ -104,7 +104,6 @@ if config["model"]["name"] == "efficientnet" and config["model"]["fine_tune"]:
         loss="binary_crossentropy",
         metrics=["accuracy", tf.keras.metrics.AUC(name="auc")]
     )
-
     model.fit(
         train_ds,
         validation_data=val_ds,
@@ -112,22 +111,27 @@ if config["model"]["name"] == "efficientnet" and config["model"]["fine_tune"]:
     )
 
 # -----------------------------
-# Evaluation
+# Evaluation and run tracking
 # -----------------------------
 metrics = evaluate_model(model, test_ds)
-
 print("\nRESULTADOS:")
-for k, v in metrics.items():
-    if k != "confusion_matrix":
-        print(f"{k}: {v:.4f}")
+for key, value in metrics.items():
+    if key != "confusion_matrix":
+        print(f"{key}: {value:.4f}")
 
-# -----------------------------
-# Save model
-# -----------------------------
-os.makedirs(config["paths"]["models_dir"], exist_ok=True)
+models_dir = Path(config["paths"]["models_dir"])
+models_dir.mkdir(parents=True, exist_ok=True)
+model_path = models_dir / "final_model.keras"
+model.save(model_path)
 
-model.save(
-    os.path.join(config["paths"]["models_dir"], "final_model.h5")
+run_dir = record_experiment(
+    dataset_root=DATASET_ROOT,
+    class_directories={"yes": "TUMOR", "no": "NORMAL"},
+    config_path=CONFIG_PATH,
+    metrics=metrics,
+    output_root=Path("results") / "runs",
+    artifacts=[model_path],
+    experiment_name="brain-tumor-mri",
 )
-
-print("\nModelo salvo com sucesso!")
+print(f"\nModelo salvo em: {model_path}")
+print(f"Registro da execução: {run_dir}")
