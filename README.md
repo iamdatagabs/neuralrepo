@@ -108,7 +108,7 @@ Os experimentos devem registrar configurações, versões de dados, métricas e 
 
 ---
 
-## 🔎 Experimentos e interfaces exploratórias
+## 🔎 Experimentos e interfaces exploratórias\n\nO dashboard inclui laboratórios didáticos de calibração, Decision Curve Analysis, bootstrap de ROC-AUC, análise de subgrupos e monitoramento sintético de domain drift. Esses módulos demonstram métodos com dados gerados e não avaliam o classificador MRI nem dados hospitalares. Consulte [Model Cards](docs/model-cards/brain-tumor-mri.md) e [Domain generalization and drift](docs/GENERALIZATION_AND_DRIFT.md).
 
 Além dos notebooks e pipelines de treinamento, o dashboard reúne ferramentas experimentais para explorar regiões de interesse em imagens de ressonância magnética cerebral e comparar visualmente exemplos rotulados como **NORMAL** e **TUMOR**. Os componentes estão em [`MRIExplorer.tsx`](dashboard/src/features/imaging/MRIExplorer.tsx) e [`VisualExplorer.tsx`](dashboard/src/features/imaging/VisualExplorer.tsx).
 
