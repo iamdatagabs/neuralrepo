@@ -1,53 +1,53 @@
 models:
-  - model_name: "multimodal_clinical_model_v1"
-    version: "1.0.0"
-    status: "staging"
+  - model_name: "brain_tumor_mri_efficientnetb3_experiment"
+    version: "0.1.0"
+    status: "exploratory_research"
 
     description: >
-      Modelo multimodal para inferência clínica baseado em imagens médicas,
-      vídeos clínicos e dados de telemetria fisiológica.
+      Binary image-classification experiment using EfficientNetB3 transfer learning
+      on the public Brain MRI Images for Brain Tumor Detection dataset. This entry
+      records an experimental benchmark and is not a clinical model release.
 
-    created_at: "2026-04-15"
-    trained_by: "research_team"
-
-    modalities:
-      image:
-        type: "medical_imaging"
-        sources: ["xray", "ct_scan", "mri"]
-        preprocessing_version: "img_v1.0.0"
-
-      video:
-        type: "clinical_video"
-        sources: ["surgery", "patient_monitoring"]
-        preprocessing_version: "video_v1.0.0"
-
-      telemetry:
-        type: "time_series"
-        sources: ["ecg", "spo2", "heart_rate", "bp"]
-        sampling_rate: "variable"
-        preprocessing_version: "ts_v1.0.0"
+    task:
+      type: "binary_image_classification"
+      labels: ["NORMAL", "TUMOR"]
+      modality: "MRI image"
 
     dataset:
-      name: "multimodal_clinical_dataset_v1"
-      version: "1.0.0"
+      name: "Brain MRI Images for Brain Tumor Detection"
+      source: "Kaggle dataset referenced in experiments/braintumor/README.md"
+      sample_count_reported: 171
+      licensing_note: >
+        Third-party dataset terms apply. The repository MIT license does not
+        grant rights to the source images.
 
-    fusion_strategy: "late_fusion"
+    architecture:
+      family: "EfficientNetB3"
+      approach: "transfer_learning"
 
     metrics:
-      auc: 0.93
-      accuracy: 0.89
-      temporal_consistency_score: 0.87
+      source: "experiments/braintumor/results/model_comparison.csv"
+      accuracy: 0.8846
+      precision: 0.8571
+      recall: 0.9231
+      f1_score: 0.8889
+      roc_auc: 0.9556
+      interpretation: >
+        Experiment-reported metrics only. Split provenance and evaluation-count
+        discrepancies require reconciliation; these values are not clinical
+        performance estimates.
 
     clinical_safety:
       validated: false
-      bias_assessment_done: false
+      external_validation: false
       approved_for_clinical_use: false
 
     artifacts:
-      image_encoder: "checkpoints/img_encoder.pt"
-      video_encoder: "checkpoints/video_encoder.pt"
-      telemetry_encoder: "checkpoints/ts_encoder.pt"
-      fusion_model: "checkpoints/fusion.pt"
+      metrics: "experiments/braintumor/results/model_comparison.csv"
+      model_card: "governance/models/model_card.md"
+      visual_audit: "experiments/braintumor/results/VISUAL_AUDIT.md"
 
     notes: >
-      Modelo multimodal experimental. Requer validação clínica por modalidade.
+      No model checkpoint is registered as a released artifact. Grad-CAM
+      visualizations are exploratory and do not establish clinical validity.
+      Do not use for diagnosis, triage, prognosis, or treatment decisions.
