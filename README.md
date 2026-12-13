@@ -133,6 +133,17 @@ Antes de publicar figuras derivadas de dados de terceiros, verifique a licença 
 
 ---
 
+## 👤 Autoria e afiliação
+
+**Gabriel Passos de Jesus** (aka Gabriel Morgenstern Passos) é o autor e desenvolvedor deste repositório.
+
+- **Afiliação:** Departamento de Medicina, Universidade Estadual de Maringá (UEM)
+- **Formação:** Mestrado em Ciência da Computação (Computação Aplicada), Universidade Estadual de Ponta Grossa (UEPG)
+- **ORCID:** [0000-0001-5813-7462](https://orcid.org/0000-0001-5813-7462)
+- **GitHub:** [@iamdatagabs](https://github.com/iamdatagabs)
+
+A afiliação identifica o vínculo acadêmico do autor e não implica, por si só, endosso institucional ao software ou aos resultados apresentados.
+
 ## 🔗 Links
 
 - LinkedIn: https://linkedin.com/in/passosgabriel
