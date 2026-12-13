@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowUpRight, BarChart3, BrainCircuit, CheckCircle2, CircleAlert, Database, FileText, FlaskConical, Github, Image as ImageIcon, LayoutDashboard, Moon, RefreshCw, ScanEye, Search, ShieldCheck, Sun, Waves, Zap } from "lucide-react";
 import VisualExplorer from "./features/imaging/VisualExplorer";
 import MRIExplorer from "./features/imaging/MRIExplorer";
+import OutcomeLab from "./features/outcomes/OutcomeLab";
 import type { DashboardData, Experiment } from "./types";
 
 const NAV = [
@@ -9,6 +10,7 @@ const NAV = [
   { id: "imaging", label: "Imaging lab", icon: ImageIcon },
   { id: "explainability", label: "Explainability", icon: ScanEye },
   { id: "benchmarks", label: "Model benchmark", icon: BarChart3 },
+  { id: "outcomes", label: "Outcome modeling", icon: Activity },
   { id: "tracks", label: "Research tracks", icon: FlaskConical },
   { id: "repro", label: "Reproducibility", icon: ShieldCheck },
 ];
@@ -44,6 +46,7 @@ function App() {
         {page==="imaging"&&<><VisualExplorer mode="imaging"/><MRIExplorer/></>}
         {page==="explainability"&&<VisualExplorer mode="explainability"/>}
         {page==="benchmarks"&&<Benchmarks experiments={experiments} metric={metric} setMetric={setMetric} query={query} setQuery={setQuery}/>}
+        {page==="outcomes"&&<OutcomeLab/>}
         {page==="tracks"&&<Tracks experiments={data.experiments}/>}
         {page==="repro"&&<Repro data={data}/>}
         <footer><span>NEURALREPO <i>·</i> RESEARCH DASHBOARD</span><span>Built for reproducibility <i>✳</i></span></footer>
