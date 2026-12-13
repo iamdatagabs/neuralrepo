@@ -39,7 +39,11 @@ The training script performs a stratified image-level split with `train_test_spl
 
 Consequently, the reported metrics should be interpreted as exploratory performance on a small image-level split, not as independent patient-level or clinical generalization evidence.
 
-## 4. Recommended next evaluation version
+## 4. Metrics reconciliation update (2026-12-13)
+
+The historical CSV metrics are arithmetically compatible with a 52-image test subset, consistent with a 30% holdout from 171 images after integer rounding. This does not recover exact test membership or establish patient-level independence. The detailed check and its limits are in [results/METRICS_AUDIT.md](results/METRICS_AUDIT.md). The historical results remain distinct from any future run produced by the automated experiment tracker.
+
+## 5. Recommended next evaluation version
 
 Before presenting a new result as a validation improvement:
 
@@ -52,7 +56,7 @@ Before presenting a new result as a validation improvement:
 7. For transportability claims, evaluate a genuinely independent dataset/site or time period with documented provenance and compatible labels.
 8. Save the exact config, code commit, environment versions, random seeds, dataset manifest hash, model artifact hash, metrics JSON and evaluation timestamp for every run.
 
-## 5. Reproducibility checklist
+## 6. Reproducibility checklist
 
 - [x] Random seed declared in config.
 - [x] Image size, batch size, split fractions and training epochs declared.
@@ -63,6 +67,6 @@ Before presenting a new result as a validation improvement:
 - [ ] Model artifact and evaluation outputs hashed and versioned.
 - [ ] Independent external validation completed.
 
-## 6. Intended use and safety
+## 7. Intended use and safety
 
 This experiment is for educational and methodological research only. It is not validated for diagnosis, screening, triage, prognosis, treatment selection or clinical decision support. No clinical data feed or hospital deployment is connected to this repository.
