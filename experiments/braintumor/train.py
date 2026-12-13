@@ -1,4 +1,3 @@
-import os
 import yaml
 import numpy as np
 import pandas as pd
@@ -36,11 +35,11 @@ no_dir = DATASET_ROOT / "no"
 paths = []
 labels = []
 
-for p in yes_dir.glob("*.jpg"):
+for p in yes_dir.rglob("*.jpg"):
     paths.append(str(p))
     labels.append(1)
 
-for p in no_dir.glob("*.jpg"):
+for p in no_dir.rglob("*.jpg"):
     paths.append(str(p))
     labels.append(0)
 
@@ -127,6 +126,7 @@ model.save(model_path)
 run_dir = record_experiment(
     dataset_root=DATASET_ROOT,
     class_directories={"yes": "TUMOR", "no": "NORMAL"},
+    extensions=(".jpg",),
     config_path=CONFIG_PATH,
     metrics=metrics,
     output_root=Path("results") / "runs",
