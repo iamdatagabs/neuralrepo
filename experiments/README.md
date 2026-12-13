@@ -10,10 +10,10 @@ A pasta `experiments/` reúne experimentos independentes, cada um representando 
 
 Cada experimento é estruturado para ser:
 
-- Reprodutível  
-- Modular  
-- Interpretável  
-- Evolutivo (capaz de gerar novos experimentos)  
+- Reprodutível
+- Modular
+- Interpretável
+- Evolutivo (capaz de gerar novos experimentos)
 
 ---
 
@@ -23,10 +23,10 @@ Os experimentos não são apenas testes técnicos.
 
 Eles representam:
 
-- Perguntas de pesquisa  
-- Tentativas de resposta  
-- Evidências (quantitativas e qualitativas)  
-- Limitações e próximos passos  
+- Perguntas de pesquisa
+- Tentativas de resposta
+- Evidências (quantitativas e qualitativas)
+- Limitações e próximos passos
 
 ---
 
@@ -45,3 +45,8 @@ experiment-name/
 ├── visualization/
 ├── results/
 └── notebooks/
+```
+
+## Reproducibility contract
+
+Each experiment should include a validation protocol describing data provenance, cohort/unit of analysis, split strategy, leakage controls, preprocessing, random seeds, environment, model artifacts, metrics with uncertainty, limitations, and intended/prohibited use. Mark unavailable information as unknown; never infer patient-level independence from an image-level split. Keep private or identifiable data out of the public repository.
