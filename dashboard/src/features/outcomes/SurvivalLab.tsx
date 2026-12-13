@@ -7,7 +7,7 @@ const randFor = (seed: number) => { let x=seed>>>0; return () => { x=(1664525*x+
 function cohort(n:number, censoring:number, effect:number):RecordRow[] {
   const rand=randFor(20261213+n+censoring+effect*1000);
   return Array.from({length:n},(_,i)=>{
-    const group=i%2;
+    const group=(i%2) as 0 | 1;
     const age=45+35*rand();
     const baselineHazard=0.012*Math.exp((age-60)*0.018);
     const treatmentMultiplier=group===1?effect:1;
