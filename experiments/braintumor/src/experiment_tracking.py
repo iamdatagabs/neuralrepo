@@ -125,6 +125,7 @@ def record_experiment(
     config_path: Path,
     metrics: Mapping[str, Any],
     output_root: Path,
+    extensions: Iterable[str] = (".jpg", ".jpeg", ".png"),
     artifacts: Iterable[Path] = (),
     experiment_name: str = "brain-tumor-mri",
 ) -> Path:
@@ -135,11 +136,11 @@ def record_experiment(
     config_bytes = config_path.read_bytes()
     config_hash = sha256_bytes(config_bytes)
     timestamp = datetime.now(timezone.utc)
-    run_id = f"{timestamp.strftime('%Y%m%dT%H%M%SZ')}-{config_hash[:8]}"
+    run_id = f"{timestamp.strftime('%Y%m%dT%H%M%S%fZ')}-{config_hash[:8]}"
     run_dir = Path(output_root) / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
 
-    manifest = build_dataset_manifest(Path(dataset_root), class_directories)
+    manifest = build_dataset_manifest(Path(dataset_root), class_directories, extensions=extensions)
     _write_json(run_dir / "dataset_manifest.json", manifest)
     (run_dir / "config.yaml").write_bytes(config_bytes)
     _write_json(run_dir / "metrics.json", dict(metrics))
