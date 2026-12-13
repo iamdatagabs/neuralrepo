@@ -2,10 +2,6 @@
 ### Medical Imaging · Generalization · TinyML · Domain Adaptation
 
 <p align="center">
-  <img src="assets/logo-pucpr-vermelha.png" width="200"/>
-</p>
-
-<p align="center">
   <img src="https://img.shields.io/badge/Python-3.10+-blue?logo=python"/>
   <img src="https://img.shields.io/badge/Code%20License-MIT-green"/>
   <img src="https://img.shields.io/badge/Status-Research-orange"/>
