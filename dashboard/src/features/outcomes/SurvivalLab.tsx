@@ -17,7 +17,7 @@ function cohort(n:number, censoring:number, effect:number):RecordRow[] {
   });
 }
 function km(rows:RecordRow[]):KMPoint[] {
-  const times=[...new Set(rows.filter(r=>r.event===1).map(r=>r.time))].sort((a,b)=>a-b);
+  const times=[...new Set(rows.map(r=>r.time))].sort((a,b)=>a-b);
   let survival=1;
   const points:KMPoint[]=[{time:0,survival:1,atRisk:rows.length,events:0,censored:0}];
   times.forEach(time=>{
@@ -39,7 +39,7 @@ function logRank(a:RecordRow[],b:RecordRow[]) {
     if(n>1&&d>0){observed+=d1;expected+=d*n1/n;variance+=n1*n0*d*(n-d)/(n*n*(n-1));}
   });
   const chi=variance>0?(observed-expected)**2/variance:0;
-  const p=1-Math.sqrt(1-Math.exp(-chi/2));
+  const z=Math.sqrt(chi/2); const t=1/(1+0.5*z); const p=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));
   return {chi,p,observed,expected};
 }
 function coxGroup(rows:RecordRow[]) {
