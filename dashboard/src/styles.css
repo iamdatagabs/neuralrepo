@@ -225,3 +225,20 @@ footer{margin-top:34px;padding-top:20px}
 
 /* Kaplan–Meier and Cox survival lab */
 .survival-chart{display:block;width:100%;height:auto;max-height:340px;overflow:visible}.survival-lab .outcome-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.survival-lab .outcome-controls label{min-width:0}.survival-lab .outcome-controls input[type=range]{width:100%;accent-color:var(--accent)}.survival-result{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px;padding:17px;background:var(--surface2);border-radius:8px}.survival-result small{font:9px "DM Mono";letter-spacing:.8px;color:var(--muted)}.survival-result strong{font:600 23px "Space Grotesk";color:var(--accent);margin-bottom:8px}.survival-lab .markov-legend{margin:14px 0 0;justify-content:flex-start}.survival-lab .markov-final{grid-template-columns:repeat(2,minmax(0,1fr))}.survival-lab .markov-final strong{font-size:23px}@media(max-width:900px){.survival-lab .outcome-controls{grid-template-columns:1fr 1fr}}@media(max-width:600px){.survival-lab .outcome-controls{grid-template-columns:1fr}.survival-result{grid-template-columns:1fr 1fr}}
+
+
+/* Project authorship and academic attribution */
+.site-footer{display:grid;grid-template-columns:1fr minmax(280px,430px);gap:28px;align-items:start;border-top:1px solid var(--line);padding-top:20px;margin-top:28px;color:var(--muted);font:9px "DM Mono";letter-spacing:.7px}
+.footer-project{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-project i{font-style:normal;color:var(--accent)}
+.footer-project small{font:9px "DM Mono";color:var(--muted)}
+.footer-author{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:15px}
+.footer-author-heading{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;color:var(--accent);font:9px "DM Mono";letter-spacing:1px}
+.footer-author-heading span{color:var(--muted)}
+.footer-author>strong{display:block;color:var(--text);font:600 14px "Space Grotesk";letter-spacing:0}
+.footer-author>small{display:block;color:var(--muted);font:10px "DM Sans";margin-top:3px;letter-spacing:0}
+.footer-author p{font:10px/1.55 "DM Sans";letter-spacing:0;color:var(--muted);margin:9px 0 0}
+.footer-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px}
+.footer-links a{color:var(--accent);font:10px "DM Mono";text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+@media(max-width:760px){.site-footer{grid-template-columns:1fr}.footer-project{display:grid;gap:7px}}
