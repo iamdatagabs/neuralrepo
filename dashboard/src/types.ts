@@ -18,4 +18,4 @@ export type VisualAsset = {
 export type VisualManifest = { generated_at?: string | null; assets: VisualAsset[] };
 
 export type PublicRun = { run_id:string; experiment:string; status:string; provenance:string; recorded_at?:string; metrics_source?:string; patient_level_independence_verified?:boolean };
-export type RegistryModel = { model_name:string; version:string; status:string; description:string; task?:Record<string,any>; dataset?:Record<string,any>; architecture?:Record<string,any>; metrics?:Record<string,any>; clinical_safety?:Record<string,any>; links?:Record<string,string> };
+export type RegistryModel = { model_name:string; version:string; status:string; description:string; task?:Record<string,any>; dataset?:Record<string,any>; architecture?:Record<string,any>; metrics?:Record<string,any>; clinical_safety?:Record<string,any>; evaluation?:Record<string,any>; links?:Record<string,string> };
