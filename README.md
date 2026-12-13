@@ -20,7 +20,9 @@
 
 ---
 
-**Portfólio:** [Gabriel Passos — Engineering Portfolio](https://iamdatagabs.github.io/iamdatagabs/portfolio/) · **Código:** [GitHub](https://github.com/iamdatagabs/neuralrepo)\n\n## ✨ Sobre o Projeto
+**Portfólio:** [Gabriel Passos — Engineering Portfolio](https://iamdatagabs.github.io/iamdatagabs/portfolio/) · **Código:** [GitHub](https://github.com/iamdatagabs/neuralrepo)
+
+## ✨ Sobre o Projeto
 
 Este repositório reúne experimentos em aprendizado profundo, com foco em:
 
