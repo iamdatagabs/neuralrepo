@@ -5,6 +5,8 @@ import MRIExplorer from "./features/imaging/MRIExplorer";
 import OutcomeLab from "./features/outcomes/OutcomeLab";
 import MarkovLab from "./features/outcomes/MarkovLab";
 import SurvivalLab from "./features/outcomes/SurvivalLab";
+import ValidationLab from "./features/outcomes/ValidationLab";
+import DriftLab from "./features/outcomes/DriftLab";
 import type { DashboardData, Experiment } from "./types";
 
 const NAV = [
@@ -15,6 +17,8 @@ const NAV = [
   { id: "outcomes", label: "Outcome modeling", icon: Activity },
   { id: "markov", label: "Markov trajectories", icon: Waves },
   { id: "survival", label: "Survival analysis", icon: Activity },
+  { id: "validation", label: "Calibration & utility", icon: BarChart3 },
+  { id: "drift", label: "Domain drift", icon: Waves },
   { id: "tracks", label: "Research tracks", icon: FlaskConical },
   { id: "repro", label: "Reproducibility", icon: ShieldCheck },
 ];
@@ -53,6 +57,8 @@ function App() {
         {page==="outcomes"&&<OutcomeLab/>}
         {page==="markov"&&<MarkovLab/>}
         {page==="survival"&&<SurvivalLab/>}
+        {page==="validation"&&<ValidationLab/>}
+        {page==="drift"&&<DriftLab/>}
         {page==="tracks"&&<Tracks experiments={data.experiments}/>}
         {page==="repro"&&<Repro data={data}/>}
         <footer className="site-footer">
