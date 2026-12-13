@@ -1,14 +1,17 @@
-# Dados brutos (baixar via Kaggle API)
+# Raw datasets (download from source; never commit)
 data/raw/
 data/brain_tumor_dataset/
 *.zip
 
-# Modelos treinados (grandes demais para Git)
+# Trained models and generated run records
 models/*.h5
 models/*.keras
 models/*.pb
+results/runs/
+results/*.json
+results/*.csv
 
-# Logs do TensorBoard
+# TensorBoard
 logs/
 
 # Python
@@ -17,7 +20,7 @@ __pycache__/
 *.pyo
 .ipynb_checkpoints/
 
-# Ambiente virtual
+# Virtual environments and secrets
 venv/
 .env
 
