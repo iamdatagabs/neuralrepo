@@ -206,3 +206,19 @@ footer{margin-top:34px;padding-top:20px}
 .coefficient-list{display:grid;gap:17px}.coefficient-row{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr 42px;gap:10px;align-items:center}.coefficient-row>span{font-size:10px;color:var(--muted)}.coefficient-row>div{height:9px;border-radius:8px;background:var(--surface2);overflow:hidden}.coefficient-row i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#176f79,#57aaa1)}.coefficient-row>b{text-align:right;font:11px "DM Mono";color:var(--text)}
 @media(max-width:900px){.outcome-intro{padding:27px}.outcome-symbol{min-width:110px;height:110px}.outcome-controls{gap:18px}}
 @media(max-width:600px){.outcome-intro{padding:23px;align-items:flex-start}.outcome-symbol{display:none}.outcome-controls{grid-template-columns:1fr}.outcome-stats{grid-template-columns:1fr 1fr}.coefficient-row{grid-template-columns:1fr 1.2fr 38px}.confusion-grid>*{padding:10px 4px}}
+
+
+/* Multi-state Markov modeling workspace */
+.markov-intro{background:linear-gradient(115deg,#292143,#42335f 62%,#285d65)}
+.markov-intro h2 span{color:#b9a4f4}
+.markov-scenario{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.markov-scenario>div>span,.markov-slider label{font-size:11px;color:var(--muted)}
+.scenario-buttons{display:flex;gap:8px;margin-top:10px}.scenario-buttons button{padding:9px 13px;border-radius:7px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);font-size:11px;cursor:pointer}.scenario-buttons button.selected{border-color:var(--accent2);color:var(--text);background:color-mix(in srgb,var(--accent2) 13%,var(--surface))}
+.markov-slider label{display:flex;justify-content:space-between;gap:10px}.markov-slider label b{font:600 14px "DM Mono";color:var(--text)}.markov-slider input{width:100%;margin:15px 0 7px;accent-color:var(--accent2)}.markov-slider small{display:block;color:var(--muted);font-size:10px;line-height:1.5}
+.markov-chart{width:100%;height:auto;display:block;color:var(--muted);overflow:visible}
+.markov-legend{display:flex;flex-wrap:wrap;gap:15px;margin:10px 0 20px}.markov-legend span{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted)}.markov-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.markov-final{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.markov-final>div{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.markov-final small{display:block;color:var(--muted);font:9px "DM Mono";letter-spacing:.5px}.markov-final strong{display:block;font:600 20px "Space Grotesk";margin-top:5px}
+.markov-table{min-width:640px}.markov-table td span{display:inline-block;padding:5px 7px;border-radius:5px;font:10px "DM Mono";min-width:56px;text-align:center}
+.markov-check{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--muted);font-size:10px}.markov-check svg{color:var(--accent2);flex-shrink:0}
+.markov-equation{padding:18px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);font:600 23px "Space Grotesk";text-align:center;color:var(--accent2)}
+@media(max-width:700px){.markov-scenario{grid-template-columns:1fr}.markov-final{grid-template-columns:repeat(2,1fr)}.markov-final>div:last-child{grid-column:span 2}.markov-equation{font-size:18px}}
