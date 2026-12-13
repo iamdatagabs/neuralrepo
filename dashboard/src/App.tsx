@@ -4,6 +4,7 @@ import VisualExplorer from "./features/imaging/VisualExplorer";
 import MRIExplorer from "./features/imaging/MRIExplorer";
 import OutcomeLab from "./features/outcomes/OutcomeLab";
 import MarkovLab from "./features/outcomes/MarkovLab";
+import SurvivalLab from "./features/outcomes/SurvivalLab";
 import type { DashboardData, Experiment } from "./types";
 
 const NAV = [
@@ -13,6 +14,7 @@ const NAV = [
   { id: "benchmarks", label: "Model benchmark", icon: BarChart3 },
   { id: "outcomes", label: "Outcome modeling", icon: Activity },
   { id: "markov", label: "Markov trajectories", icon: Waves },
+  { id: "survival", label: "Survival analysis", icon: Activity },
   { id: "tracks", label: "Research tracks", icon: FlaskConical },
   { id: "repro", label: "Reproducibility", icon: ShieldCheck },
 ];
@@ -50,6 +52,7 @@ function App() {
         {page==="benchmarks"&&<Benchmarks experiments={experiments} metric={metric} setMetric={setMetric} query={query} setQuery={setQuery}/>}
         {page==="outcomes"&&<OutcomeLab/>}
         {page==="markov"&&<MarkovLab/>}
+        {page==="survival"&&<SurvivalLab/>}
         {page==="tracks"&&<Tracks experiments={data.experiments}/>}
         {page==="repro"&&<Repro data={data}/>}
         <footer><span>NEURALREPO <i>·</i> RESEARCH DASHBOARD</span><span>Built for reproducibility <i>✳</i></span></footer>
