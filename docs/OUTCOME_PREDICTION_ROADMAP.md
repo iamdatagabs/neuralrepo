@@ -83,3 +83,24 @@ Use TRIPOD+AI as the reporting framework and PROBAST+AI to structure risk-of-bia
 ---
 
 **Current dashboard sandbox:** the interactive Outcome Modeling page uses simulated records and a synthetic data-generating process to demonstrate logistic-regression fitting, a held-out split, ROC-AUC, Brier score, confusion matrix, and threshold trade-offs. It is not evidence of performance on any clinical population.
+
+
+## 8. Multi-state and Markov modeling option
+
+A multi-state model is appropriate when the scientific question concerns transitions among clinically meaningful states, rather than only a single binary endpoint. A continuous-time multi-state model can estimate transition intensities; a discrete-time Markov chain can be useful when observations occur at regular intervals and the transition interval is clinically defensible.
+
+### Define the state process
+Specify mutually exclusive and sufficiently observable states (for example: stable, deteriorating, critical, discharged, and death), the permitted transitions, and whether discharge/death are absorbing states. Define the time origin, interval, and handling of readmission, recurrent events, and competing events.
+
+### Markov assumptions to examine
+- **Markov property:** conditional on the current state, the future is independent of the full prior history. This may fail when duration in state or prior trajectory matters.
+- **Time homogeneity:** transition probabilities/intensities do not change with calendar time or time since entry. Often implausible in acute care.
+- **Observation process:** irregular assessments and interval-censored transitions can bias naïve discrete-time estimates.
+- **State definition:** states must be clinically interpretable, reproducible, and measured consistently.
+
+If duration in the current state matters, consider a semi-Markov model. If transition hazards vary with time or covariates, consider a continuous-time multi-state model with transition-specific Cox models or another suitable intensity model. If the process has recurrent events, consider an appropriate recurrent-event or multi-state framework.
+
+### Estimation and reporting
+Estimate transition probabilities from observed longitudinal transitions, with patient-level clustering and uncertainty intervals. Use the Aalen–Johansen estimator for non-parametric state-occupation probabilities in suitable settings; consider model-based transition intensities when covariates are needed. Validate predicted state-occupation probabilities at prespecified horizons and assess calibration by state. Report transition counts, time at risk, censoring, competing events, and uncertainty.
+
+**Dashboard Markov sandbox:** the interactive page is a pedagogical discrete-time, time-homogeneous Markov chain with illustrative transition probabilities. Its state-occupancy curves are matrix-propagation results, not estimates learned from patient data or treatment effects.
