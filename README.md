@@ -106,6 +106,11 @@ Os experimentos devem registrar configurações, versões de dados, métricas e 
 
 ## 🔎 Experimentos e interfaces exploratórias
 
+### Relevância para pesquisa biomédica e doenças raras
+
+O framework pode apoiar estudos de imagem biomédica em condições de baixa prevalência quando houver conjuntos de dados adequados, fenotipagem confiável e desenho de validação compatível. Isso exige estratégias explícitas para amostras pequenas e desbalanceadas, validação por paciente e por centro, quantificação de incerteza, análise de subgrupos e documentação de limitações. **O repositório atual não deve ser descrito como um estudo de doença rara**: os experimentos e bases listados são demonstrativos e não constituem validação em populações raras.
+
+
 O dashboard inclui laboratórios didáticos de calibração, Decision Curve Analysis, bootstrap de ROC-AUC, análise de subgrupos e monitoramento sintético de domain drift. Esses módulos demonstram métodos com dados gerados e não avaliam o classificador MRI nem dados hospitalares. Consulte [Model Cards](docs/model-cards/brain-tumor-mri.md) e [Domain generalization and drift](docs/GENERALIZATION_AND_DRIFT.md).
 
 Além dos notebooks e pipelines de treinamento, o dashboard reúne ferramentas experimentais para explorar regiões de interesse em imagens de ressonância magnética cerebral e comparar visualmente exemplos rotulados como **NORMAL** e **TUMOR**. Os componentes estão em [`MRIExplorer.tsx`](dashboard/src/features/imaging/MRIExplorer.tsx) e [`VisualExplorer.tsx`](dashboard/src/features/imaging/VisualExplorer.tsx).
@@ -133,14 +138,13 @@ Antes de publicar figuras derivadas de dados de terceiros, verifique a licença 
 
 ## 👤 Autoria e afiliação
 
-**Gabriel Passos de Jesus** (aka Gabriel Morgenstern Passos) é o autor e desenvolvedor deste repositório.
+**Gabriel Passos de Jesus** é o autor e desenvolvedor deste repositório.
 
-- **Afiliação:** Departamento de Medicina, Universidade Estadual de Maringá (UEM)
 - **Formação:** Mestrado em Ciência da Computação (Computação Aplicada), Universidade Estadual de Ponta Grossa (UEPG)
 - **ORCID:** [0000-0001-5813-7462](https://orcid.org/0000-0001-5813-7462)
 - **GitHub:** [@iamdatagabs](https://github.com/iamdatagabs)
 
-A afiliação identifica o vínculo acadêmico do autor e não implica, por si só, endosso institucional ao software ou aos resultados apresentados.
+A autoria identifica a responsabilidade pelo desenvolvimento do software e não implica endosso institucional aos resultados apresentados.
 
 ## 🔗 Links
 
